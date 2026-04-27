@@ -62,7 +62,6 @@
               type="checkbox" 
               :checked="localSelectedThemes.includes(theme.value)"
               :disabled="localSelectedThemes.length <= 1 && localSelectedThemes.includes(theme.value)"
-              @click.stop
             >
           </div>
         </div>
