@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 <template>
   <div id="footer" class="container-fluid">
     <div class="logo">
@@ -85,3 +86,85 @@ const qqgroup = import.meta.env.VITE_APP_QQGROUP
 }
 </style>
 
+=======
+<template>
+  <div id="footer" class="container-fluid">
+    <div class="logo">
+      <img src="@/assets/img/logo_white.png" alt="logo图">
+    </div>
+    <p class="title">{{ $t('footer.title') }}</p>
+    <p class="address_tel_fax">
+      <span>{{ $t('footer.address') }}</span>
+      <span>{{ $t('footer.tel') }}</span>
+    </p>
+    <p class="email_wx">
+      <span>{{ $t('footer.email') }}</span>
+      <span>{{ $t('footer.wechat') }}</span>
+    </p>
+    <p class="copy">{{ copyrightText }}</p>
+  </div>
+</template>
+<script>
+export default {
+  name: "Footer",
+  computed: {
+    copyrightText() {
+      return this.$t('footer.copyright', { year: new Date().getFullYear() })
+    }
+  },
+  data() {
+    return {};
+  }
+};
+</script>
+<style scoped>
+#footer {
+  width: 100%;
+  height: 100%;
+  color: #fff;
+  background: #474747;
+  overflow: hidden;
+  text-align: center;
+}
+.logo {
+  width: 95px;
+  height: 45px;
+  margin: 50px auto 20px;
+}
+.title {
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+.address_tel_fax {
+  color: #d3d3d3;
+  font-size: 14px;
+  margin: 10px 0;
+}
+.email_wx {
+  color: #d3d3d3;
+  font-size: 14px;
+}
+.copy {
+  color: #d3d3d3;
+  font-size: 14px;
+  margin: 50px 0 10px;
+}
+@media screen and (max-width: 997px) {
+  .title {
+    font-size: 20px;
+  }
+  .address_tel_fax {
+    font-size: 12px;
+  }
+  .email_wx {
+
+  font-size: 12px;
+}
+.copy {
+  font-size: 12px;
+  margin: 30px 0 10px;
+}
+}
+</style>
+
+>>>>>>> Stashed changes

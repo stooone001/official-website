@@ -9,12 +9,21 @@
     "preview": "vite preview"
   },
   "dependencies": {
+<<<<<<< Updated upstream
     "animate.css": "^4.1.1",
     "jquery": "^3.6.1",
     "swiper": "^8.4.5",
     "vue": "^3.2.41",
     "vue-router": "^4.1.6",
     "wow.js": "^1.2.2"
+=======
+    "animate.css": "^3.7.0",
+    "axios": "^0.18.0",
+    "vue": "^2.5.2",
+    "vue-i18n": "^8.0.0",
+    "vue-router": "^3.0.1",
+    "vuex": "^3.0.1"
+>>>>>>> Stashed changes
   },
   "devDependencies": {
     "@rollup/plugin-inject": "^5.0.2",
