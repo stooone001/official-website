@@ -134,7 +134,7 @@ a:hover {
   right: 0;
   top: 50%;
   transform: translateY(-50%);
-  z-index: 9999;
+  z-index: 9999999;
   transition: all 0.3s ease;
 }
 
@@ -285,8 +285,8 @@ a:hover {
 .chat-widget {
   position: fixed;
   right: 20px;
-  bottom: 20px;
-  z-index: 9998;
+  bottom: 100px;
+  z-index: 9999999;
 }
 
 .chat-widget .chat-button {
@@ -419,7 +419,7 @@ a:hover {
   position: fixed;
   left: 20px;
   bottom: 20px;
-  z-index: 9998;
+  z-index: 9999999;
 }
 
 .appointment-widget .appointment-button {
