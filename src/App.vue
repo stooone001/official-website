@@ -4,6 +4,9 @@
     <router-view/>
     <Footer></Footer>
     <GoTop></GoTop>
+    <ThemeSwitcher></ThemeSwitcher>
+    <ChatWidget></ChatWidget>
+    <AppointmentWidget></AppointmentWidget>
   </div>
 </template>
 

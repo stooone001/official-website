@@ -1,0 +1,544 @@
+/* 默认主题 */
+:root {
+  --primary-color: #1e73be;
+  --secondary-color: #474747;
+  --background-color: #ffffff;
+  --text-color: #333333;
+  --light-bg: #f4f4f4;
+  --border-color: #ccc;
+  --success-color: #5cb85c;
+  --warning-color: #f0ad4e;
+  --danger-color: #d9534f;
+  --info-color: #5bc0de;
+}
+
+/* 蓝色主题 */
+[data-theme="blue"] {
+  --primary-color: #2962ff;
+  --secondary-color: #1a237e;
+  --background-color: #f5f7fa;
+  --text-color: #1e293b;
+  --light-bg: #e3f2fd;
+  --border-color: #90caf9;
+  --success-color: #00c853;
+  --warning-color: #ff9800;
+  --danger-color: #f44336;
+  --info-color: #00bcd4;
+}
+
+/* 深色主题 */
+[data-theme="dark"] {
+  --primary-color: #64ffda;
+  --secondary-color: #1e1e1e;
+  --background-color: #121212;
+  --text-color: #e0e0e0;
+  --light-bg: #1e1e1e;
+  --border-color: #424242;
+  --success-color: #69f0ae;
+  --warning-color: #ffd54f;
+  --danger-color: #ff8a80;
+  --info-color: #80d8ff;
+}
+
+/* 绿色主题 */
+[data-theme="green"] {
+  --primary-color: #00c853;
+  --secondary-color: #1b5e20;
+  --background-color: #e8f5e9;
+  --text-color: #1b5e20;
+  --light-bg: #c8e6c9;
+  --border-color: #81c784;
+  --success-color: #00c853;
+  --warning-color: #f9a825;
+  --danger-color: #e53935;
+  --info-color: #0277bd;
+}
+
+/* 橙色主题 */
+[data-theme="orange"] {
+  --primary-color: #ff6b35;
+  --secondary-color: #e65100;
+  --background-color: #fff3e0;
+  --text-color: #3e2723;
+  --light-bg: #ffe0b2;
+  --border-color: #ffcc80;
+  --success-color: #43a047;
+  --warning-color: #ff9800;
+  --danger-color: #e53935;
+  --info-color: #1976d2;
+}
+
+/* 通用样式应用 */
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  transition: all 0.3s ease;
+}
+
+/* 按钮样式 */
+.btn-primary {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.btn-info {
+  background-color: var(--info-color) !important;
+  border-color: var(--info-color) !important;
+}
+
+/* 链接颜色 */
+a {
+  color: var(--primary-color);
+}
+
+a:hover {
+  color: var(--secondary-color);
+}
+
+/* 头部样式 */
+#header {
+  background: var(--light-bg) !important;
+}
+
+#header .header-top {
+  background: var(--secondary-color) !important;
+}
+
+/* 导航激活状态 */
+#header .header-nav .header-nav-wrapper > li.active > a {
+  color: var(--primary-color) !important;
+  border-bottom-color: var(--primary-color) !important;
+}
+
+#header .header-nav .header-nav-wrapper > li > a:hover {
+  color: var(--primary-color) !important;
+}
+
+#header .header-nav .header-nav-wrapper > li > a:hover .underline {
+  background-color: var(--primary-color) !important;
+}
+
+/* 移动端导航 */
+@media screen and (max-width: 997px) {
+  #header .header-nav-m .header-nav-m-menu {
+    background: var(--secondary-color) !important;
+  }
+  #header .header-nav-m .header-nav-m-wrapper {
+    background: var(--secondary-color) !important;
+  }
+}
+
+/* 主题切换组件样式 */
+.theme-switcher {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 9999;
+  transition: all 0.3s ease;
+}
+
+.theme-switcher .toggle-btn {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 50px;
+  height: 50px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 50% 0 0 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.theme-switcher .toggle-btn:hover {
+  background: var(--secondary-color);
+}
+
+.theme-switcher .panel {
+  position: absolute;
+  right: -300px;
+  top: 0;
+  width: 300px;
+  background: white;
+  border-radius: 8px 0 0 8px;
+  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  transition: right 0.3s ease;
+}
+
+.theme-switcher.open .panel {
+  right: 50px;
+}
+
+.theme-switcher .panel h4 {
+  margin: 0 0 15px 0;
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--secondary-color);
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 10px;
+}
+
+.theme-switcher .theme-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.theme-switcher .theme-option {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.theme-switcher .theme-option:hover {
+  transform: scale(1.1);
+}
+
+.theme-switcher .theme-option.active {
+  border-color: var(--primary-color);
+}
+
+.theme-switcher .theme-option.active::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 16px;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+}
+
+.theme-switcher .settings-section {
+  margin-bottom: 15px;
+}
+
+.theme-switcher .settings-section label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.theme-switcher .settings-section input[type="number"],
+.theme-switcher .settings-section select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--background-color);
+  color: var(--text-color);
+}
+
+.theme-switcher .settings-section .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.theme-switcher .settings-section input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.theme-switcher .theme-selection {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.theme-switcher .theme-selection-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.theme-switcher .theme-selection-item:hover {
+  background: var(--light-bg);
+}
+
+.theme-switcher .theme-selection-item .theme-preview {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+/* 客服组件样式 */
+.chat-widget {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9998;
+}
+
+.chat-widget .chat-button {
+  width: 60px;
+  height: 60px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.chat-widget .chat-button:hover {
+  background: var(--secondary-color);
+  transform: scale(1.1);
+}
+
+.chat-widget .chat-window {
+  position: absolute;
+  bottom: 80px;
+  right: 0;
+  width: 350px;
+  height: 500px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-widget .chat-window.open {
+  display: flex;
+}
+
+.chat-widget .chat-header {
+  background: var(--primary-color);
+  color: white;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chat-widget .chat-header h5 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.chat-widget .chat-header .close-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.chat-widget .chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+  background: #f9f9f9;
+}
+
+.chat-widget .chat-message {
+  margin-bottom: 15px;
+  display: flex;
+}
+
+.chat-widget .chat-message.user {
+  justify-content: flex-end;
+}
+
+.chat-widget .chat-message .message-content {
+  max-width: 70%;
+  padding: 10px 15px;
+  border-radius: 18px;
+  word-wrap: break-word;
+}
+
+.chat-widget .chat-message.agent .message-content {
+  background: var(--light-bg);
+  color: var(--text-color);
+  border-bottom-left-radius: 4px;
+}
+
+.chat-widget .chat-message.user .message-content {
+  background: var(--primary-color);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-widget .chat-input {
+  padding: 15px;
+  background: white;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 10px;
+}
+
+.chat-widget .chat-input input {
+  flex: 1;
+  padding: 10px 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  outline: none;
+}
+
+.chat-widget .chat-input button {
+  width: 40px;
+  height: 40px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 预约组件样式 */
+.appointment-widget {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 9998;
+}
+
+.appointment-widget .appointment-button {
+  width: 60px;
+  height: 60px;
+  background: var(--success-color);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.appointment-widget .appointment-button:hover {
+  background: var(--secondary-color);
+  transform: scale(1.1);
+}
+
+.appointment-widget .appointment-window {
+  position: absolute;
+  bottom: 80px;
+  left: 0;
+  width: 400px;
+  max-height: 600px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.appointment-widget .appointment-window.open {
+  display: flex;
+}
+
+.appointment-widget .appointment-header {
+  background: var(--success-color);
+  color: white;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.appointment-widget .appointment-header h5 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.appointment-widget .appointment-header .close-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.appointment-widget .appointment-form {
+  padding: 20px;
+  overflow-y: auto;
+  max-height: 500px;
+}
+
+.appointment-widget .form-group {
+  margin-bottom: 15px;
+}
+
+.appointment-widget .form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.appointment-widget .form-group input,
+.appointment-widget .form-group select,
+.appointment-widget .form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--background-color);
+  color: var(--text-color);
+}
+
+.appointment-widget .form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.appointment-widget .submit-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--success-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.appointment-widget .submit-btn:hover {
+  background: var(--secondary-color);
+}
+
+.appointment-widget .success-message {
+  padding: 20px;
+  text-align: center;
+  color: var(--success-color);
+}
+
+.appointment-widget .success-message h3 {
+  margin-bottom: 10px;
+}
