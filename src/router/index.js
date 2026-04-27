@@ -94,6 +94,30 @@ export default new Router({
           meta: {
             title: '相关服务'
           }
+        },
+        {
+          path: '/productcompare',
+          name: 'productcompare',
+          component: resolve => require(['@/view/ProductCompare'], resolve),
+          meta: {
+            title: '产品对比'
+          }
+        },
+        {
+          path: '/eventcalendar',
+          name: 'eventcalendar',
+          component: resolve => require(['@/view/EventCalendar'], resolve),
+          meta: {
+            title: '事件日历'
+          }
+        },
+        {
+          path: '/datavisualization',
+          name: 'datavisualization',
+          component: resolve => require(['@/view/DataVisualization'], resolve),
+          meta: {
+            title: '数据可视化'
+          }
         }
       ]
     }
