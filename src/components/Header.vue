@@ -127,6 +127,21 @@ export default {
           children: []
         },
         {
+          name: "产品对比",
+          path: "/productcompare",
+          children: []
+        },
+        {
+          name: "事件日历",
+          path: "/eventcalendar",
+          children: []
+        },
+        {
+          name: "数据可视化",
+          path: "/datavisualization",
+          children: []
+        },
+        {
           name: "联系我们",
           path: "/contactus",
           children: []
