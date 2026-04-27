@@ -6,6 +6,9 @@ import App from './App'
 /* 路由 */
 import router from './router'
 
+/* vuex */
+import store from './store'
+
 /* axios */
 import axios from './api'
 import api from './api/api'
@@ -28,6 +31,13 @@ import './assets/js/bootstrap.min'
 /* animate.css */
 import 'animate.css'
 
+/* 主题样式 */
+import './assets/css/themes.css'
+
+/* 初始化主题 */
+const savedTheme = localStorage.getItem('currentTheme') || 'default'
+document.documentElement.setAttribute('data-theme', savedTheme)
+
  
 /* 头部组件 */
 import Header from './components/Header'
@@ -41,6 +51,18 @@ Vue.component(Footer.name,Footer)
 /* 回到顶部 */
 import GoTop from './components/GoTop'
 Vue.component(GoTop.name,GoTop)
+
+/* 主题切换组件 */
+import ThemeSwitcher from './components/ThemeSwitcher'
+Vue.component(ThemeSwitcher.name,ThemeSwitcher)
+
+/* 在线客服组件 */
+import ChatWidget from './components/ChatWidget'
+Vue.component(ChatWidget.name,ChatWidget)
+
+/* 在线预约组件 */
+import AppointmentWidget from './components/AppointmentWidget'
+Vue.component(AppointmentWidget.name,AppointmentWidget)
 
 Vue.config.productionTip = false
 
@@ -56,6 +78,7 @@ router.beforeEach((to, from, next) => {
 new Vue({
   el: '#app',
   router,
+  store,
   components: { App },
   template: '<App/>'
 })
