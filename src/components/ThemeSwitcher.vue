@@ -16,7 +16,7 @@
             class="theme-option" 
             :class="{ active: currentTheme === theme.value }"
             :style="{ background: `linear-gradient(135deg, ${theme.primaryColor} 0%, ${theme.secondaryColor} 100%)` }"
-            @click="changeTheme(theme.value)"
+            @click="handleThemeChange(theme.value)"
             :title="theme.name"
           ></div>
         </div>
@@ -26,25 +26,25 @@
         <label class="checkbox-label">
           <input 
             type="checkbox" 
-            v-model="themeAutoSwitch"
-            @change="toggleAutoSwitch"
+            :checked="localAutoSwitch"
+            @change="handleAutoSwitchChange"
           >
           <span>开启定时切换</span>
         </label>
       </div>
 
-      <div v-if="themeAutoSwitch" class="settings-section">
+      <div v-if="localAutoSwitch" class="settings-section">
         <label>切换间隔（秒）</label>
         <input 
           type="number" 
-          v-model.number="switchInterval"
+          v-model.number="localSwitchInterval"
           min="10"
           max="3600"
           @change="updateSwitchInterval"
         >
       </div>
 
-      <div v-if="themeAutoSwitch" class="settings-section">
+      <div v-if="localAutoSwitch" class="settings-section">
         <label>选择轮换主题</label>
         <div class="theme-selection">
           <div 
@@ -60,8 +60,8 @@
             <span>{{ theme.name }}</span>
             <input 
               type="checkbox" 
-              :checked="selectedThemes.includes(theme.value)"
-              :disabled="selectedThemes.length <= 1 && selectedThemes.includes(theme.value)"
+              :checked="localSelectedThemes.includes(theme.value)"
+              :disabled="localSelectedThemes.length <= 1 && localSelectedThemes.includes(theme.value)"
               @click.stop
             >
           </div>
@@ -79,7 +79,9 @@ export default {
   data() {
     return {
       isPanelOpen: false,
-      switchInterval: 60,
+      localAutoSwitch: false,
+      localSwitchInterval: 60,
+      localSelectedThemes: ['default', 'blue'],
       timer: null,
       themes: [
         { name: '默认主题', value: 'default', primaryColor: '#1e73be', secondaryColor: '#474747' },
@@ -93,25 +95,18 @@ export default {
   computed: {
     ...mapGetters(['currentTheme', 'themeAutoSwitch', 'themeSwitchInterval', 'selectedThemes'])
   },
+  created() {
+    this.localAutoSwitch = this.themeAutoSwitch
+    this.localSwitchInterval = this.themeSwitchInterval
+    this.localSelectedThemes = [...this.selectedThemes]
+  },
   watch: {
-    themeAutoSwitch: {
-      handler(newVal) {
-        if (newVal) {
-          this.startAutoSwitch()
-        } else {
-          this.stopAutoSwitch()
-        }
-      },
-      immediate: true
-    },
-    themeSwitchInterval: {
-      handler(newVal) {
-        this.switchInterval = newVal
-        if (this.themeAutoSwitch) {
-          this.restartAutoSwitch()
-        }
-      },
-      immediate: true
+    localAutoSwitch(newVal) {
+      if (newVal) {
+        this.startAutoSwitch()
+      } else {
+        this.stopAutoSwitch()
+      }
     }
   },
   methods: {
@@ -119,28 +114,42 @@ export default {
     togglePanel() {
       this.isPanelOpen = !this.isPanelOpen
     },
+    handleThemeChange(themeValue) {
+      this.changeTheme(themeValue)
+    },
+    handleAutoSwitchChange(event) {
+      const isOn = event.target.checked
+      this.localAutoSwitch = isOn
+      this.toggleAutoSwitch(isOn)
+    },
     updateSwitchInterval() {
-      if (this.switchInterval < 10) this.switchInterval = 10
-      if (this.switchInterval > 3600) this.switchInterval = 3600
-      this.setSwitchInterval(this.switchInterval)
+      if (this.localSwitchInterval < 10) this.localSwitchInterval = 10
+      if (this.localSwitchInterval > 3600) this.localSwitchInterval = 3600
+      this.setSwitchInterval(this.localSwitchInterval)
+      if (this.localAutoSwitch) {
+        this.restartAutoSwitch()
+      }
     },
     toggleThemeSelection(themeValue) {
-      const index = this.selectedThemes.indexOf(themeValue)
+      const index = this.localSelectedThemes.indexOf(themeValue)
       if (index > -1) {
-        if (this.selectedThemes.length > 1) {
-          const newThemes = [...this.selectedThemes]
+        if (this.localSelectedThemes.length > 1) {
+          const newThemes = [...this.localSelectedThemes]
           newThemes.splice(index, 1)
+          this.localSelectedThemes = newThemes
           this.setSelectedThemes(newThemes)
         }
       } else {
-        this.setSelectedThemes([...this.selectedThemes, themeValue])
+        const newThemes = [...this.localSelectedThemes, themeValue]
+        this.localSelectedThemes = newThemes
+        this.setSelectedThemes(newThemes)
       }
     },
     startAutoSwitch() {
       if (this.timer) return
       this.timer = setInterval(() => {
         this.switchToNextTheme()
-      }, this.switchInterval * 1000)
+      }, this.localSwitchInterval * 1000)
     },
     stopAutoSwitch() {
       if (this.timer) {
@@ -153,9 +162,14 @@ export default {
       this.startAutoSwitch()
     },
     switchToNextTheme() {
-      const themes = this.selectedThemes
-      const currentIndex = themes.indexOf(this.currentTheme)
-      let nextIndex = (currentIndex + 1) % themes.length
+      const themes = this.localSelectedThemes
+      if (themes.length < 2) return
+      
+      let currentIndex = themes.indexOf(this.currentTheme)
+      if (currentIndex === -1) {
+        currentIndex = 0
+      }
+      const nextIndex = (currentIndex + 1) % themes.length
       this.changeTheme(themes[nextIndex])
     }
   },
