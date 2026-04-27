@@ -338,12 +338,14 @@ export default {
                     data: ['Q1', 'Q2', 'Q3', 'Q4'],
                     textStyle: {
                         color: '#666'
-                    }
+                    },
+                    top: 10
                 },
                 grid: {
                     left: '3%',
                     right: '4%',
                     bottom: '3%',
+                    top: 50,
                     containLabel: true
                 },
                 xAxis: {
@@ -477,12 +479,14 @@ export default {
                     data: ['新增客户数', '订单量'],
                     textStyle: {
                         color: '#666'
-                    }
+                    },
+                    top: 10
                 },
                 grid: {
                     left: '3%',
                     right: '4%',
                     bottom: '3%',
+                    top: 50,
                     containLabel: true
                 },
                 xAxis: {

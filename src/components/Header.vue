@@ -122,11 +122,6 @@ export default {
           children: []
         },
         {
-          name: "工作机会",
-          path: "/jobchance",
-          children: []
-        },
-        {
           name: "产品对比",
           path: "/productcompare",
           children: []
@@ -139,6 +134,11 @@ export default {
         {
           name: "数据可视化",
           path: "/datavisualization",
+          children: []
+        },
+        {
+          name: "工作机会",
+          path: "/jobchance",
           children: []
         },
         {
@@ -212,18 +212,18 @@ export default {
   line-height: 110px;
   float: right;
   margin: 0;
-  max-width: 800px;
+  max-width: 900px;
 }
 /* 导航栏 每个导航 */
 #header .header-nav .header-nav-wrapper > li {
   float: left;
-  margin: 0 15px;
+  margin: 0 10px;
   position: relative;
 }
 /* 导航栏 每个导航下面的 a 链接 */
 #header .header-nav .header-nav-wrapper > li > a {
   color: #000;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: bold;
   padding: 15px 0;
   position: relative;
