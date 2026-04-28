@@ -214,14 +214,31 @@ export default {
   bottom: 70px;
   right: 0;
   width: 380px;
-  max-height: 70vh;
+  max-height: 75vh;
   overflow-y: auto;
   background: linear-gradient(180deg, #ffffff 0%, #f8f9ff 100%);
   border-radius: 16px;
   box-shadow: 0 10px 50px rgba(0, 0, 0, 0.25);
-  overflow: hidden;
   border: 1px solid rgba(102, 126, 234, 0.2);
   pointer-events: auto !important;
+}
+
+.control-panel::-webkit-scrollbar {
+  width: 8px;
+}
+
+.control-panel::-webkit-scrollbar-track {
+  background: rgba(102, 126, 234, 0.1);
+  border-radius: 4px;
+}
+
+.control-panel::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 4px;
+}
+
+.control-panel::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #7c8ff0 0%, #8b5cf6 100%);
 }
 
 .panel-header {

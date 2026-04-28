@@ -6,7 +6,7 @@ Vue.use(Vuex)
 const state = {
     currentTime: new Date(),
     timeOfDay: 'day',
-    weather: 'sunny',
+    weather: 'cloudy',
     weatherData: null,
     location: null,
     isManualOverride: false
