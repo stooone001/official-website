@@ -6,6 +6,9 @@ import App from './App'
 /* 路由 */
 import router from './router'
 
+/* Vuex store */
+import store from './store'
+
 /* axios */
 import axios from './api'
 import api from './api/api'
@@ -42,6 +45,14 @@ Vue.component(Footer.name,Footer)
 import GoTop from './components/GoTop'
 Vue.component(GoTop.name,GoTop)
 
+/* 天气效果组件 */
+import WeatherEffects from './components/WeatherEffects'
+Vue.component(WeatherEffects.name, WeatherEffects)
+
+/* 天气控制面板组件 */
+import WeatherControl from './components/WeatherControl'
+Vue.component(WeatherControl.name, WeatherControl)
+
 Vue.config.productionTip = false
 
 
@@ -56,6 +67,7 @@ router.beforeEach((to, from, next) => {
 new Vue({
   el: '#app',
   router,
+  store,
   components: { App },
   template: '<App/>'
 })
